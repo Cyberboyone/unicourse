@@ -60,6 +60,10 @@ jobs:
         run: |
           gradle :app:bundleRelease --stacktrace
 
+      - name: Verify 16 KB page-size support
+        run: |
+          bash .github/scripts/verify-16kb.sh
+
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
         with:

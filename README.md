@@ -22,6 +22,10 @@ AdMob monetization.
 - **Architecture:** clean MVVM (Compose UI → ViewModel → Repository →
   Room/Retrofit/R2), a small hand-rolled DI container (`AppContainer`), one
   shared `AppViewModelFactory`
+- **16 KB page-size support:** the reader uses the 16 KB-aligned
+  `io.github.oothp:android-pdf-viewer` fork, AGP 8.5.2, and uncompressed JNI
+  libraries. CI verifies both the ELF LOAD alignment and APK zip alignment
+  before uploading the release artifacts.
 
 ## ⚠️ Before your first run: Firebase will crash the app
 

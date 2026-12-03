@@ -12,8 +12,8 @@ android {
         applicationId = "com.cyberboyone.lecturenotes"
         minSdk = 24
         targetSdk = 36
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.5"
     }
 
     signingConfigs {
@@ -35,6 +35,14 @@ android {
         }
         debug {
             isMinifyEnabled = false
+        }
+    }
+
+    // Keep native libraries uncompressed so AGP can align them for 16 KB
+    // page-size devices instead of relying on legacy 4 KB packaging.
+    packaging {
+        jniLibs {
+            useLegacyPackaging = false
         }
     }
 
@@ -78,8 +86,9 @@ dependencies {
     // Cover images
     implementation("io.coil-kt:coil-compose:2.6.0")
 
-    // PDF rendering (in-app reader)
-    implementation("com.github.mhiew:android-pdf-viewer:3.2.0-beta.3")
+    // PDF rendering (in-app reader). This fork ships 16 KB-aligned Pdfium
+    // native libraries, unlike the old mhiew beta.3 dependency.
+    implementation("io.github.oothp:android-pdf-viewer:3.2.0-beta06")
 
     // Force modern androidx.fragment to replace any outdated transitive versions
     implementation("androidx.fragment:fragment-ktx:1.8.1")
